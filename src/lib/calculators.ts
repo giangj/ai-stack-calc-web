@@ -109,6 +109,8 @@ export interface ShareableCalcState {
     cust: number;
     mor: string;
     infra: number;
+    wl?: ScrapingWorkloadType;
+    rec?: number;
 }
 
 function round2(v: number): number {
@@ -293,8 +295,22 @@ export function encodeStateToQuery(state: ShareableCalcState): string {
     params.set('cust', String(state.cust));
     params.set('mor', state.mor);
     params.set('infra', String(state.infra));
+    if (state.wl !== undefined) {
+        params.set('wl', state.wl);
+    }
+    if (state.rec !== undefined) {
+        params.set('rec', String(Math.max(0, Math.round(state.rec))));
+    }
     return params.toString();
 }
+
+const VALID_WORKLOADS: ScrapingWorkloadType[] = [
+    'site-audit',
+    'contacts',
+    'ecommerce',
+    'jobs',
+    'ssl-links',
+];
 
 export function decodeStateFromQuery(
     search: string,
@@ -319,7 +335,18 @@ export function decodeStateFromQuery(
             ? Math.min(1, Math.max(0, Number(rawCache) / 100))
             : defaults.cache;
 
-    return {
+    const rawWl = params.get('wl');
+    const wl: ScrapingWorkloadType | undefined =
+        rawWl !== null && (VALID_WORKLOADS as string[]).includes(rawWl)
+            ? (rawWl as ScrapingWorkloadType)
+            : defaults.wl;
+
+    const rec =
+        params.get('rec') !== null
+            ? num('rec', defaults.rec ?? 10_000)
+            : defaults.rec;
+
+    const decoded: ShareableCalcState = {
         tab,
         req: num('req', defaults.req),
         inTok: num('in', defaults.inTok),
@@ -335,6 +362,11 @@ export function decodeStateFromQuery(
         mor: params.get('mor') || defaults.mor,
         infra: num('infra', defaults.infra),
     };
+
+    if (wl !== undefined) decoded.wl = wl;
+    if (rec !== undefined) decoded.rec = rec;
+
+    return decoded;
 }
 
 const SCRAPING_RATE_TABLE: Record<ScrapingWorkloadType, { httpMcp: number; browserProxy: number; saasCredits: number }> = {

@@ -8,9 +8,16 @@
 - [Micro-SaaS Unit Economics & MoR](https://giangj.github.io/ai-stack-calc-web/?tab=unit): Model gross margin after Polar.sh, Lemon Squeezy, Paddle, and Gumroad fees.
 - [Scraping & MCP Cost Benchmark](https://giangj.github.io/ai-stack-calc-web/?tab=scraping): Benchmark lightweight HTTP + MCP pay-per-event Actors against headless browser + proxy stacks and enterprise SaaS credits.
 
+## Deep-Linked Scraping Workload Benchmarks
+- [B2B Contact & MX Enrichment Cost](https://giangj.github.io/ai-stack-calc-web/?tab=scraping&wl=contacts&rec=10000)
+- [AI-Readiness & llms.txt Audit Cost](https://giangj.github.io/ai-stack-calc-web/?tab=scraping&wl=site-audit&rec=10000)
+- [Shopify & WooCommerce Product Scraping Cost](https://giangj.github.io/ai-stack-calc-web/?tab=scraping&wl=ecommerce&rec=50000)
+- [ATS Job Board Scraping Cost](https://giangj.github.io/ai-stack-calc-web/?tab=scraping&wl=jobs&rec=25000)
+- [SSL/TLS & Broken Link Audit Cost](https://giangj.github.io/ai-stack-calc-web/?tab=scraping&wl=ssl-links&rec=20000)
+
 ## Companion Apify MCP Actors (Zero-Charge-on-Error)
-- [AI Website Intelligence, llms.txt Auditor & B2B Signals (MCP)](https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l): AI-readiness score (0-100), robots.txt AI crawler audit, clean RAG Markdown & B2B signals from $5 / 1,000 events.
-- [B2B Contact Scraper, Email Extractor & MX/SPF/DMARC Enricher (MCP)](https://apify.com/maroon_jumpstart/apify-b2b-contact-enricher?fpr=x69q1l): Multi-page email/phone/social extraction, live DNS MX/SPF/DMARC checks & 30+ tech/ad-pixel signals from $8 / 1,000 domains.
+- [B2B Contact Scraper, Email Extractor & MX/SPF/DMARC Enricher (MCP)](https://apify.com/maroon_jumpstart/apify-b2b-contact-enricher?fpr=x69q1l): Multi-page email/phone/social extraction, live DNS MX/SPF/DMARC checks & 30+ tech/ad-pixel signals at $8 / 1,000 domains.
+- [AI Website Intelligence, llms.txt Auditor & B2B Signals (MCP)](https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l): AI-readiness score (0-100), robots.txt AI crawler audit, clean RAG Markdown & B2B signals ($10 / 1,000 audits, from $5 / 1,000 Markdown extracts).
 - [Shopify & WooCommerce Product, Pricing & Inventory Scraper (MCP)](https://apify.com/maroon_jumpstart/apify-shopify-woo-scraper?fpr=x69q1l): Normalized product prices, discounts, SKU, stock status & catalog summaries from $1 / 1,000 products.
 - [Greenhouse, Lever & Ashby ATS Job Board Scraper (MCP)](https://apify.com/maroon_jumpstart/apify-ats-jobs-scraper?fpr=x69q1l): Normalized open roles, remote flags, departments, salary ranges & hiring signals from $2 / 1,000 jobs.
 - [Bulk URL Status, Redirect Chain, SSL/TLS & Broken Link Checker (MCP)](https://apify.com/maroon_jumpstart/apify-ssl-broken-link-auditor?fpr=x69q1l): Status codes, redirect chains, TTFB, live TLS expiry, security headers & broken link audits from $3 / 1,000 URLs.

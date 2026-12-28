@@ -32,6 +32,8 @@ const DEFAULT_STATE: ShareableCalcState = {
     cust: SCENARIO_PRESETS[0].activeCustomers,
     mor: 'polar',
     infra: SCENARIO_PRESETS[0].fixedInfraUsd,
+    wl: 'contacts',
+    rec: 10_000,
 };
 
 export function App() {
@@ -39,10 +41,6 @@ export function App() {
         decodeStateFromQuery(window.location.search, DEFAULT_STATE),
     );
     const [customLlmOverride, setCustomLlmOverride] = useState<number | null>(null);
-    const [scrapingInput, setScrapingInput] = useState<ScrapingCostInput>({
-        monthlyRecords: 10_000,
-        workloadType: 'contacts',
-    });
     const [dark, setDark] = useState(false);
     const [copied, setCopied] = useState(false);
 
@@ -71,6 +69,14 @@ export function App() {
                 hourlyRateUsd: state.rate,
             }),
         [state.wf, state.ops, state.hrs, state.rate],
+    );
+
+    const scrapingInput: ScrapingCostInput = useMemo(
+        () => ({
+            workloadType: state.wl ?? 'contacts',
+            monthlyRecords: state.rec ?? 10_000,
+        }),
+        [state.wl, state.rec],
     );
 
     const scrapingResult = useMemo(
@@ -301,7 +307,13 @@ export function App() {
                         <ScrapingCostTab
                             input={scrapingInput}
                             result={scrapingResult}
-                            onChange={(patch) => setScrapingInput((prev) => ({ ...prev, ...patch }))}
+                            onChange={(patch) =>
+                                setState((prev) => ({
+                                    ...prev,
+                                    wl: patch.workloadType ?? prev.wl ?? 'contacts',
+                                    rec: patch.monthlyRecords ?? prev.rec ?? 10_000,
+                                }))
+                            }
                         />
                         <AffiliateStrip
                             categories={['scraping']}
@@ -322,6 +334,18 @@ export function App() {
                         <summary>When is self-hosted n8n cheaper than Make or Zapier?</summary>
                         <p>
                             At low volume, managed tools remove maintenance. Once monthly operations cross ~25,000–50,000 ops/month, running self-hosted n8n on a predictable VPS droplet usually cuts workflow billing dramatically.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Which Merchant of Record platforms support global SaaS payouts including Vietnam?</summary>
+                        <p>
+                            Polar.sh, Lemon Squeezy, Paddle, and Gumroad are commonly used by independent software creators for global tax handling and cross-border payouts. Always verify current fee schedules and country eligibility directly on each provider&apos;s site.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How much cheaper are HTTP + MCP Actors compared to headless browsers or enterprise SaaS credits?</summary>
+                        <p>
+                            For structured public pages, Shopify/WooCommerce JSON feeds, public ATS job boards, and DNS/TLS checks, lightweight HTTP + MCP pay-per-event Actors typically cost $1 to $10 per 1,000 records—often 70% to 95% less than browser/proxy stacks or credit-based SaaS seats.
                         </p>
                     </details>
                     <details>

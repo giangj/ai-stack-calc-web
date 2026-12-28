@@ -52,7 +52,7 @@ export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
         id: 'apify',
         name: 'AI Site Intel (Apify)',
         category: 'scraping',
-        commissionNote: 'From $5 / 1,000 events',
+        commissionNote: '$10/1k audits · from $5/1k Markdown',
         description: 'Our live MCP Server & Batch Actor for AI-readiness audits, clean Markdown & B2B signals.',
         ctaText: 'Open on Apify Store',
         url: 'https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l',

@@ -125,7 +125,7 @@ describe('URL query state round-trip', () => {
         expect(decoded).toEqual(sample);
     });
 
-    it('supports tab=scraping query decoding', () => {
+    it('supports tab=scraping, wl, and rec deep-link query round-trip with safe fallback', () => {
         const base: ShareableCalcState = {
             tab: 'llm',
             req: 10,
@@ -143,6 +143,19 @@ describe('URL query state round-trip', () => {
             infra: 0,
         };
         expect(decodeStateFromQuery('?tab=scraping', base).tab).toBe('scraping');
+
+        const deep = decodeStateFromQuery('?tab=scraping&wl=ecommerce&rec=25000', base);
+        expect(deep.tab).toBe('scraping');
+        expect(deep.wl).toBe('ecommerce');
+        expect(deep.rec).toBe(25_000);
+
+        const qs = encodeStateToQuery(deep);
+        expect(qs).toContain('wl=ecommerce');
+        expect(qs).toContain('rec=25000');
+
+        const badWl = decodeStateFromQuery('?tab=scraping&wl=invalid', { ...base, wl: 'contacts', rec: 10_000 });
+        expect(badWl.wl).toBe('contacts');
+        expect(badWl.rec).toBe(10_000);
     });
 });
 
