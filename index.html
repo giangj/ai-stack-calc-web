@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI API Cost &amp; Automation ROI Calculator — LLM, n8n, Make, Zapier &amp; MoR</title>
+    <meta
+      name="description"
+      content="Free interactive calculator to compare OpenAI, Anthropic Claude, Google Gemini, DeepSeek, and Groq API costs, estimate n8n vs Make vs Zapier automation ROI, and compute Micro-SaaS unit economics."
+    />
+    <meta property="og:title" content="AI Stack Cost & Automation ROI Calculator" />
+    <meta
+      property="og:description"
+      content="Estimate LLM API costs with caching & batch discounts, compare workflow automation tools, and calculate SaaS gross margin after Merchant of Record fees."
+    />
+    <meta property="og:type" content="website" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Stack Cost & Automation ROI Calculator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free client-side FinOps calculator for LLM API pricing, workflow automation ROI (n8n, Make, Zapier, Apify), and Micro-SaaS Merchant of Record unit economics."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much can prompt caching and batch APIs reduce LLM costs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prompt caching typically discounts repeated input tokens by up to 50-90%, while asynchronous Batch APIs commonly cut both input and output token rates by around 50%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is self-hosted n8n cheaper than Make or Zapier?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once monthly volume exceeds roughly 25,000 to 50,000 operations, self-hosting n8n on a $6-$24/month VPS is generally much cheaper than per-operation or per-task cloud tiers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Merchant of Record platforms support global SaaS payouts including Vietnam?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Polar.sh, Lemon Squeezy, Paddle, and Gumroad are commonly used by independent software creators for global tax handling and cross-border payouts. Always verify current fee schedules and country eligibility directly on each provider's site."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

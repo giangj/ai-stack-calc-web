@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'vitest';
+import {
+    calculateAutomationRoi,
+    calculateLlmCosts,
+    calculateUnitEconomics,
+    decodeStateFromQuery,
+    encodeStateToQuery,
+    type ShareableCalcState,
+} from '../src/lib/calculators.ts';
+
+describe('calculateLlmCosts', () => {
+    it('applies prompt caching and batch discounts accurately and sorts ascending', () => {
+        const base = calculateLlmCosts({
+            requestsPerMonth: 100_000,
+            avgInputTokens: 1_000,
+            avgOutputTokens: 500,
+            cacheHitRate: 0,
+            batchMode: false,
+        });
+        const discounted = calculateLlmCosts({
+            requestsPerMonth: 100_000,
+            avgInputTokens: 1_000,
+            avgOutputTokens: 500,
+            cacheHitRate: 0.5,
+            batchMode: true,
+        });
+
+        expect(base.rows[0].monthlyTotal).toBeLessThanOrEqual(base.rows[base.rows.length - 1].monthlyTotal);
+        expect(discounted.cheapest.monthlyTotal).toBeLessThan(base.cheapest.monthlyTotal);
+        expect(discounted.cheapest.savingsVsNoDiscount).toBeGreaterThan(0);
+    });
+
+    it('handles zero workload gracefully without NaN', () => {
+        const zero = calculateLlmCosts({
+            requestsPerMonth: 0,
+            avgInputTokens: 1000,
+            avgOutputTokens: 500,
+            cacheHitRate: 0.2,
+            batchMode: false,
+        });
+        expect(zero.cheapest.monthlyTotal).toBe(0);
+        expect(zero.cheapest.costPer1kRequests).toBe(0);
+        expect(Number.isNaN(zero.maxSavingsPct)).toBe(false);
+    });
+});
+
+describe('calculateAutomationRoi', () => {
+    it('shows self-hosted n8n beating cloud per-op tools at high volume with positive ROI', () => {
+        const res = calculateAutomationRoi({
+            workflows: 50,
+            opsPerWorkflowRun: 5_000,
+            hoursSavedPerMonth: 100,
+            hourlyRateUsd: 30,
+        });
+        expect(res.totalMonthlyOps).toBe(250_000);
+        expect(res.cheapestPlatform.id).toBe('n8n-self');
+        expect(res.laborValueSavedUsd).toBe(3_000);
+        expect(res.cheapestPlatform.netMonthlyBenefitUsd).toBeGreaterThan(2_900);
+    });
+});
+
+describe('calculateUnitEconomics', () => {
+    it('computes Polar.sh fees, net profit, margin, and break-even customers', () => {
+        const res = calculateUnitEconomics({
+            pricePerCustomerUsd: 20,
+            activeCustomers: 100,
+            morProviderId: 'polar',
+            llmMonthlyCostUsd: 100,
+            fixedInfraUsd: 50,
+        });
+        // Gross MRR = 2000; Polar fees = 100 * (20 * 0.05 + 0.5) = 150; LLM = 100; fixed = 50 => Net = 1700
+        expect(res.grossMrrUsd).toBe(2_000);
+        expect(res.morFeesUsd).toBe(150);
+        expect(res.netMonthlyProfitUsd).toBe(1_700);
+        expect(res.grossMarginPct).toBe(85);
+        expect(res.breakEvenCustomers).toBe(3);
+    });
+
+    it('matches Gumroad higher fee tier', () => {
+        const polar = calculateUnitEconomics({
+            pricePerCustomerUsd: 20,
+            activeCustomers: 50,
+            morProviderId: 'polar',
+            llmMonthlyCostUsd: 0,
+            fixedInfraUsd: 0,
+        });
+        const gumroad = calculateUnitEconomics({
+            pricePerCustomerUsd: 20,
+            activeCustomers: 50,
+            morProviderId: 'gumroad',
+            llmMonthlyCostUsd: 0,
+            fixedInfraUsd: 0,
+        });
+        expect(gumroad.morFeesUsd).toBeGreaterThan(polar.morFeesUsd);
+    });
+});
+
+describe('URL query state round-trip', () => {
+    it('encodes and decodes calculator state cleanly', () => {
+        const sample: ShareableCalcState = {
+            tab: 'unit',
+            req: 250_000,
+            inTok: 1_500,
+            outTok: 600,
+            cache: 0.4,
+            batch: true,
+            wf: 30,
+            ops: 4_000,
+            hrs: 80,
+            rate: 35,
+            price: 29,
+            cust: 120,
+            mor: 'lemonsqueezy',
+            infra: 65,
+        };
+        const qs = encodeStateToQuery(sample);
+        const decoded = decodeStateFromQuery(`?${qs}`, {
+            ...sample,
+            tab: 'llm',
+            req: 1,
+            batch: false,
+            mor: 'polar',
+        });
+        expect(decoded).toEqual(sample);
+    });
+});

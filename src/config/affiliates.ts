@@ -1,0 +1,76 @@
+export interface AffiliatePartner {
+    id: string;
+    name: string;
+    category: 'automation' | 'scraping' | 'hosting' | 'payments' | 'llm';
+    commissionNote: string;
+    description: string;
+    ctaText: string;
+    url: string;
+    isPlaceholder: boolean;
+}
+
+/**
+ * SINGLE SOURCE OF TRUTH for affiliate & partner links.
+ * Replace each TODO URL below with your own verified PartnerStack / referral link,
+ * and set `isPlaceholder: false`. All links render with `rel="sponsored noopener noreferrer"`.
+ */
+export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
+    {
+        id: 'make',
+        name: 'Make.com',
+        category: 'automation',
+        commissionNote: '20% recurring (PartnerStack)',
+        description: 'Visual workflow builder with generous mid-tier operation pricing.',
+        ctaText: 'Try Make Free',
+        // TODO: Replace with your verified Make PartnerStack affiliate link
+        url: 'https://www.make.com/',
+        isPlaceholder: true,
+    },
+    {
+        id: 'n8n',
+        name: 'n8n Cloud',
+        category: 'automation',
+        commissionNote: 'Partner program',
+        description: 'AI-native automation orchestration; self-host or managed cloud.',
+        ctaText: 'Explore n8n',
+        // TODO: Replace with your verified n8n affiliate/partner link
+        url: 'https://n8n.io/',
+        isPlaceholder: true,
+    },
+    {
+        id: 'digitalocean',
+        name: 'DigitalOcean',
+        category: 'hosting',
+        commissionNote: 'Referral credit / commission',
+        description: 'Run self-hosted n8n and MCP servers on predictable $6–$24/mo droplets.',
+        ctaText: 'Deploy VPS',
+        // TODO: Replace with your verified DigitalOcean referral link
+        url: 'https://www.digitalocean.com/',
+        isPlaceholder: true,
+    },
+    {
+        id: 'apify',
+        name: 'Apify Store',
+        category: 'scraping',
+        commissionNote: 'Creator & referral revenue',
+        description: 'Monetize scrapers and MCP servers with Pay-Per-Event billing.',
+        ctaText: 'Browse Apify',
+        // TODO: Replace with your verified Apify referral link
+        url: 'https://apify.com/',
+        isPlaceholder: true,
+    },
+    {
+        id: 'polar',
+        name: 'Polar.sh',
+        category: 'payments',
+        commissionNote: 'MoR for SaaS & APIs',
+        description: 'Global tax handling & Stripe Connect payouts (Vietnam supported).',
+        ctaText: 'Start with Polar',
+        // TODO: Replace with your verified Polar referral link if available
+        url: 'https://polar.sh/',
+        isPlaceholder: true,
+    },
+];
+
+export const AFFILIATE_DISCLOSURE =
+    'Disclosure: Some links on this page may be affiliate links. If you subscribe through them, we may earn a commission at no extra cost to you. Estimates are provided for planning only — always verify pricing on each vendor website.';
