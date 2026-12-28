@@ -55,7 +55,7 @@ export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
         commissionNote: 'From $5 / 1,000 events',
         description: 'Our live MCP Server & Batch Actor for AI-readiness audits, clean Markdown & B2B signals.',
         ctaText: 'Open on Apify Store',
-        url: 'https://apify.com/maroon_jumpstart/apify-mcp-site-intel',
+        url: 'https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l',
         isPlaceholder: false,
     },
     {
