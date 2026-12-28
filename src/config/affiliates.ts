@@ -59,6 +59,16 @@ export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
         isPlaceholder: false,
     },
     {
+        id: 'apify-contacts',
+        name: 'B2B Contact & MX Enricher (Apify)',
+        category: 'scraping',
+        commissionNote: 'From $8 / 1,000 domains',
+        description: 'Contact scraper, role-classified emails, phones, socials, 30+ ad/tech pixels & live DNS MX/SPF/DMARC checks.',
+        ctaText: 'Open on Apify Store',
+        url: 'https://apify.com/maroon_jumpstart/apify-b2b-contact-enricher?fpr=x69q1l',
+        isPlaceholder: false,
+    },
+    {
         id: 'polar',
         name: 'Polar.sh',
         category: 'payments',

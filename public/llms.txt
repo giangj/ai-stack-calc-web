@@ -1,0 +1,16 @@
+# AI Stack Cost & Automation ROI Calculator
+
+> Free, 100% client-side FinOps calculator comparing LLM API pricing, workflow automation ROI (n8n, Make, Zapier, Apify), and Micro-SaaS unit economics after Merchant of Record fees.
+
+## Calculator Modules
+- [LLM API Cost Estimator](https://giangj.github.io/ai-stack-calc-web/?tab=llm): Compare OpenAI, Anthropic Claude, Google Gemini, DeepSeek, and Groq API costs with prompt caching and batch discounts.
+- [Automation ROI Benchmark](https://giangj.github.io/ai-stack-calc-web/?tab=automation): Compare self-hosted n8n vs Make.com vs Zapier vs Apify workloads by monthly operation volume.
+- [Micro-SaaS Unit Economics & MoR](https://giangj.github.io/ai-stack-calc-web/?tab=unit): Model gross margin after Polar.sh, Lemon Squeezy, Paddle, and Gumroad fees.
+
+## Companion Apify MCP Actors
+- [AI Website Intelligence, llms.txt Auditor & B2B Signals (MCP)](https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l): AI-readiness score (0-100), robots.txt AI crawler audit, clean RAG Markdown, and B2B signals from $5 / 1,000 events.
+- [B2B Contact Scraper, Email Extractor & MX/SPF/DMARC Enricher (MCP)](https://apify.com/maroon_jumpstart/apify-b2b-contact-enricher?fpr=x69q1l): Multi-page email/phone/social extraction, live DNS MX/SPF/DMARC checks, and 30+ tech/ad-pixel signals from $8 / 1,000 domains.
+
+## Source & Strategy
+- [ai-stack-calc-web GitHub Repository](https://github.com/giangj/ai-stack-calc-web)
+- [revenue-engine-lab Strategy Repository](https://github.com/giangj/revenue-engine-lab)
