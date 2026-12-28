@@ -50,14 +50,13 @@ export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
     },
     {
         id: 'apify',
-        name: 'Apify Store',
+        name: 'AI Site Intel (Apify)',
         category: 'scraping',
-        commissionNote: 'Creator & referral revenue',
-        description: 'Monetize scrapers and MCP servers with Pay-Per-Event billing.',
-        ctaText: 'Browse Apify',
-        // TODO: Replace with your verified Apify referral link
-        url: 'https://apify.com/',
-        isPlaceholder: true,
+        commissionNote: 'From $5 / 1,000 events',
+        description: 'Our live MCP Server & Batch Actor for AI-readiness audits, clean Markdown & B2B signals.',
+        ctaText: 'Open on Apify Store',
+        url: 'https://apify.com/maroon_jumpstart/apify-mcp-site-intel',
+        isPlaceholder: false,
     },
     {
         id: 'polar',
