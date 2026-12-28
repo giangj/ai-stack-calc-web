@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     calculateAutomationRoi,
     calculateLlmCosts,
+    calculateScrapingCost,
     calculateUnitEconomics,
     decodeStateFromQuery,
     encodeStateToQuery,
@@ -122,5 +123,36 @@ describe('URL query state round-trip', () => {
             mor: 'polar',
         });
         expect(decoded).toEqual(sample);
+    });
+
+    it('supports tab=scraping query decoding', () => {
+        const base: ShareableCalcState = {
+            tab: 'llm',
+            req: 10,
+            inTok: 100,
+            outTok: 50,
+            cache: 0.1,
+            batch: false,
+            wf: 1,
+            ops: 100,
+            hrs: 1,
+            rate: 10,
+            price: 10,
+            cust: 1,
+            mor: 'polar',
+            infra: 0,
+        };
+        expect(decodeStateFromQuery('?tab=scraping', base).tab).toBe('scraping');
+    });
+});
+
+describe('calculateScrapingCost', () => {
+    it('benchmarks HTTP+MCP PPE Actors cheaper than browser+proxy and SaaS credits', () => {
+        const res = calculateScrapingCost({ monthlyRecords: 10_000, workloadType: 'contacts' });
+        expect(res.cheapest.id).toBe('http-mcp');
+        expect(res.cheapest.monthlyCostUsd).toBe(80);
+        expect(res.savingsVsBrowserUsd).toBe(340);
+        expect(res.savingsVsSaasUsd).toBe(870);
+        expect(res.savingsPctVsSaas).toBe(91.58);
     });
 });

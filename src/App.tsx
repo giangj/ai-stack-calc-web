@@ -2,15 +2,18 @@ import { useEffect, useMemo, useState } from 'react';
 import { AffiliateStrip } from './components/AffiliateStrip.tsx';
 import { AutomationRoiTab } from './components/AutomationRoiTab.tsx';
 import { LlmCostTab } from './components/LlmCostTab.tsx';
+import { ScrapingCostTab } from './components/ScrapingCostTab.tsx';
 import { UnitEconomicsTab } from './components/UnitEconomicsTab.tsx';
 import { PRICING_UPDATED_AT, SCENARIO_PRESETS } from './data/pricing.ts';
 import {
     calculateAutomationRoi,
     calculateLlmCosts,
+    calculateScrapingCost,
     calculateUnitEconomics,
     decodeStateFromQuery,
     encodeStateToQuery,
     type CalcTab,
+    type ScrapingCostInput,
     type ShareableCalcState,
 } from './lib/calculators.ts';
 
@@ -36,6 +39,10 @@ export function App() {
         decodeStateFromQuery(window.location.search, DEFAULT_STATE),
     );
     const [customLlmOverride, setCustomLlmOverride] = useState<number | null>(null);
+    const [scrapingInput, setScrapingInput] = useState<ScrapingCostInput>({
+        monthlyRecords: 10_000,
+        workloadType: 'contacts',
+    });
     const [dark, setDark] = useState(false);
     const [copied, setCopied] = useState(false);
 
@@ -64,6 +71,11 @@ export function App() {
                 hourlyRateUsd: state.rate,
             }),
         [state.wf, state.ops, state.hrs, state.rate],
+    );
+
+    const scrapingResult = useMemo(
+        () => calculateScrapingCost(scrapingInput),
+        [scrapingInput],
     );
 
     const effectiveLlmCost = customLlmOverride ?? llmResult.cheapest.monthlyTotal;
@@ -180,6 +192,15 @@ export function App() {
                 >
                     3. Unit Economics &amp; MoR
                 </button>
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected={state.tab === 'scraping'}
+                    className={state.tab === 'scraping' ? 'tab active' : 'tab'}
+                    onClick={() => setTab('scraping')}
+                >
+                    4. Scraping &amp; MCP Cost
+                </button>
             </nav>
 
             <main>
@@ -271,6 +292,20 @@ export function App() {
                         <AffiliateStrip
                             categories={['payments', 'hosting', 'automation']}
                             heading="Launch payments & infrastructure globally"
+                        />
+                    </>
+                )}
+
+                {state.tab === 'scraping' && (
+                    <>
+                        <ScrapingCostTab
+                            input={scrapingInput}
+                            result={scrapingResult}
+                            onChange={(patch) => setScrapingInput((prev) => ({ ...prev, ...patch }))}
+                        />
+                        <AffiliateStrip
+                            categories={['scraping']}
+                            heading="Production HTTP + MCP Actors (zero-charge-on-error)"
                         />
                     </>
                 )}

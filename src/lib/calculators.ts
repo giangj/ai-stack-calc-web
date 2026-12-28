@@ -1,6 +1,29 @@
 import { LLM_MODELS, MOR_PROVIDERS, type LlmModelPrice, type MorProvider } from '../data/pricing.ts';
 
-export type CalcTab = 'llm' | 'automation' | 'unit';
+export type CalcTab = 'llm' | 'automation' | 'unit' | 'scraping';
+
+export type ScrapingWorkloadType = 'site-audit' | 'contacts' | 'ecommerce' | 'jobs' | 'ssl-links';
+
+export interface ScrapingCostInput {
+    monthlyRecords: number;
+    workloadType: ScrapingWorkloadType;
+}
+
+export interface ScrapingCostRow {
+    id: 'http-mcp' | 'headless-proxy' | 'saas-credits';
+    name: string;
+    pricePer1kUsd: number;
+    monthlyCostUsd: number;
+    note: string;
+}
+
+export interface ScrapingCostResult {
+    rows: ScrapingCostRow[];
+    cheapest: ScrapingCostRow;
+    savingsVsBrowserUsd: number;
+    savingsVsSaasUsd: number;
+    savingsPctVsSaas: number;
+}
 
 export interface LlmCalcInput {
     requestsPerMonth: number;
@@ -286,7 +309,9 @@ export function decodeStateFromQuery(
     };
     const rawTab = params.get('tab');
     const tab: CalcTab =
-        rawTab === 'llm' || rawTab === 'automation' || rawTab === 'unit' ? rawTab : defaults.tab;
+        rawTab === 'llm' || rawTab === 'automation' || rawTab === 'unit' || rawTab === 'scraping'
+            ? rawTab
+            : defaults.tab;
 
     const rawCache = params.get('cache');
     const cache =
@@ -309,5 +334,56 @@ export function decodeStateFromQuery(
         cust: num('cust', defaults.cust),
         mor: params.get('mor') || defaults.mor,
         infra: num('infra', defaults.infra),
+    };
+}
+
+const SCRAPING_RATE_TABLE: Record<ScrapingWorkloadType, { httpMcp: number; browserProxy: number; saasCredits: number }> = {
+    'site-audit': { httpMcp: 10, browserProxy: 32, saasCredits: 55 },
+    contacts: { httpMcp: 8, browserProxy: 42, saasCredits: 95 },
+    ecommerce: { httpMcp: 1, browserProxy: 24, saasCredits: 35 },
+    jobs: { httpMcp: 2, browserProxy: 28, saasCredits: 45 },
+    'ssl-links': { httpMcp: 3, browserProxy: 24, saasCredits: 40 },
+};
+
+export function calculateScrapingCost(input: ScrapingCostInput): ScrapingCostResult {
+    const records = Math.max(0, input.monthlyRecords);
+    const thousands = records / 1_000;
+    const rates = SCRAPING_RATE_TABLE[input.workloadType];
+
+    const rows: ScrapingCostRow[] = [
+        {
+            id: 'http-mcp',
+            name: 'Lightweight HTTP + MCP Actor (PPE)',
+            pricePer1kUsd: rates.httpMcp,
+            monthlyCostUsd: round2(thousands * rates.httpMcp),
+            note: 'Pay-per-event, zero-charge-on-error',
+        },
+        {
+            id: 'headless-proxy',
+            name: 'Headless Browser + Residential Proxy',
+            pricePer1kUsd: rates.browserProxy,
+            monthlyCostUsd: round2(thousands * rates.browserProxy),
+            note: 'Playwright compute + rotating proxy GBs',
+        },
+        {
+            id: 'saas-credits',
+            name: 'Enterprise SaaS Credits',
+            pricePer1kUsd: rates.saasCredits,
+            monthlyCostUsd: round2(thousands * rates.saasCredits),
+            note: 'Credit packs & annual seat minimums',
+        },
+    ];
+
+    const savingsVsBrowserUsd = round2(Math.max(0, rows[1].monthlyCostUsd - rows[0].monthlyCostUsd));
+    const savingsVsSaasUsd = round2(Math.max(0, rows[2].monthlyCostUsd - rows[0].monthlyCostUsd));
+    const savingsPctVsSaas =
+        rows[2].monthlyCostUsd > 0 ? round2((savingsVsSaasUsd / rows[2].monthlyCostUsd) * 100) : 0;
+
+    return {
+        rows,
+        cheapest: rows[0],
+        savingsVsBrowserUsd,
+        savingsVsSaasUsd,
+        savingsPctVsSaas,
     };
 }
