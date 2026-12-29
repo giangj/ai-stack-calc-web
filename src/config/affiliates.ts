@@ -49,6 +49,16 @@ export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
         isPlaceholder: true,
     },
     {
+        id: 'apify-platform',
+        name: 'Apify Cloud & MCP Platform',
+        category: 'automation',
+        commissionNote: 'Free $5/mo platform credit',
+        description: 'Run serverless scraping, B2B enrichment, and native MCP Servers with pay-per-event pricing and zero proxy ops.',
+        ctaText: 'Start Free on Apify',
+        url: 'https://apify.com?fpr=x69q1l',
+        isPlaceholder: false,
+    },
+    {
         id: 'apify',
         name: 'AI Site Intel (Apify)',
         category: 'scraping',

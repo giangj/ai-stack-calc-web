@@ -6,7 +6,7 @@ interface AffiliateStripProps {
 }
 
 export function AffiliateStrip({ categories, heading }: AffiliateStripProps) {
-    const partners = AFFILIATE_PARTNERS.filter((p) => categories.includes(p.category));
+    const partners = AFFILIATE_PARTNERS.filter((p) => !p.isPlaceholder && categories.includes(p.category));
     if (partners.length === 0) return null;
 
     return (

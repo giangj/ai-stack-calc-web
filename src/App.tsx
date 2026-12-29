@@ -296,8 +296,8 @@ export function App() {
                             }}
                         />
                         <AffiliateStrip
-                            categories={['payments', 'hosting', 'automation']}
-                            heading="Launch payments & infrastructure globally"
+                            categories={['payments', 'hosting', 'automation', 'scraping']}
+                            heading="Scale your AI data & automation stack"
                         />
                     </>
                 )}

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { AFFILIATE_PARTNERS } from '../src/config/affiliates.ts';
 import {
     calculateAutomationRoi,
     calculateLlmCosts,
@@ -167,5 +168,21 @@ describe('calculateScrapingCost', () => {
         expect(res.savingsVsBrowserUsd).toBe(340);
         expect(res.savingsVsSaasUsd).toBe(870);
         expect(res.savingsPctVsSaas).toBe(91.58);
+    });
+});
+
+describe('AFFILIATE_PARTNERS revenue guard', () => {
+    it('keeps only verified https Apify referral links active and excludes placeholders', () => {
+        const active = AFFILIATE_PARTNERS.filter((p) => !p.isPlaceholder);
+        const placeholders = AFFILIATE_PARTNERS.filter((p) => p.isPlaceholder);
+
+        expect(active.length).toBeGreaterThanOrEqual(6);
+        for (const partner of active) {
+            expect(partner.url.startsWith('https://')).toBe(true);
+            expect(partner.url.includes('fpr=x69q1l')).toBe(true);
+        }
+        for (const placeholder of placeholders) {
+            expect(active.some((p) => p.id === placeholder.id)).toBe(false);
+        }
     });
 });
