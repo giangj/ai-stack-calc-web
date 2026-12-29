@@ -19,10 +19,10 @@ export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
         id: 'make',
         name: 'Make.com',
         category: 'automation',
-        commissionNote: '20% recurring (PartnerStack)',
+        commissionNote: '35% recurring (12 mo)',
         description: 'Visual workflow builder with generous mid-tier operation pricing.',
         ctaText: 'Try Make Free',
-        // TODO: Replace with your verified Make PartnerStack affiliate link
+        // TODO: Replace with your verified Make in-house affiliate link
         url: 'https://www.make.com/',
         isPlaceholder: true,
     },
@@ -30,10 +30,10 @@ export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
         id: 'n8n',
         name: 'n8n Cloud',
         category: 'automation',
-        commissionNote: 'Partner program',
+        commissionNote: '30% recurring (12 mo)',
         description: 'AI-native automation orchestration; self-host or managed cloud.',
         ctaText: 'Explore n8n',
-        // TODO: Replace with your verified n8n affiliate/partner link
+        // TODO: Replace with your verified n8n PartnerStack affiliate link
         url: 'https://n8n.io/',
         isPlaceholder: true,
     },
