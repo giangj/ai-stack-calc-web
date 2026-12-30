@@ -1,18 +1,18 @@
 {
-  "name": "apify-shopify-woo-scraper",
-  "displayName": "Shopify & WooCommerce Product, Pricing & Inventory Scraper (MCP)",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.giangj/apify-shopify-woo-scraper",
   "version": "1.0.0",
-  "license": "MIT",
+  "title": "Shopify & WooCommerce Product, Pricing & Inventory Scraper (MCP)",
+  "description": "Fast HTTP MCP server extracting Shopify, WooCommerce, and JSON-LD product catalogs, prices, compare-at discounts, SKUs, variants, stock status, and catalog summaries.",
+  "websiteUrl": "https://apify.com/maroon_jumpstart/apify-shopify-woo-scraper?fpr=x69q1l",
   "repository": "https://github.com/giangj/apify-shopify-woo-scraper",
-  "homepage": "https://apify.com/maroon_jumpstart/apify-shopify-woo-scraper?fpr=x69q1l",
-  "transport": {
-    "type": "streamable-http",
-    "path": "/mcp"
-  },
-  "auth": {
-    "type": "bearer",
-    "provider": "apify"
-  },
+  "license": "MIT",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=maroon_jumpstart/apify-shopify-woo-scraper"
+    }
+  ],
   "tools": [
     { "name": "scrape_store_products", "description": "Extract normalized products, prices, compare-at discounts, SKUs, variants, and stock status." },
     { "name": "get_store_pricing_summary", "description": "Compute catalog price percentiles, discount counts, and stock availability summary." },

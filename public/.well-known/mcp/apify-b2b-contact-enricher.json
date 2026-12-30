@@ -1,18 +1,18 @@
 {
-  "name": "apify-b2b-contact-enricher",
-  "displayName": "Website Contact Scraper, Email Extractor & B2B Company Enrichment (MCP)",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.giangj/apify-b2b-contact-enricher",
   "version": "1.0.0",
-  "license": "MIT",
+  "title": "Website Contact Scraper, Email Extractor & B2B Company Enrichment (MCP)",
+  "description": "HTTP-only website contact scraper, role-classified email extractor, phone/social/booking parser, 30+ tech & ad-pixel detector, and live DNS MX/SPF/DMARC deliverability verifier.",
+  "websiteUrl": "https://apify.com/maroon_jumpstart/apify-b2b-contact-enricher?fpr=x69q1l",
   "repository": "https://github.com/giangj/apify-b2b-contact-enricher",
-  "homepage": "https://apify.com/maroon_jumpstart/apify-b2b-contact-enricher?fpr=x69q1l",
-  "transport": {
-    "type": "streamable-http",
-    "path": "/mcp"
-  },
-  "auth": {
-    "type": "bearer",
-    "provider": "apify"
-  },
+  "license": "MIT",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=maroon_jumpstart/apify-b2b-contact-enricher"
+    }
+  ],
   "tools": [
     { "name": "enrich_domain_contacts", "description": "Extract role-classified emails, phones, booking links, socials, and 30+ tech/ad-pixel signals from a domain." },
     { "name": "verify_domain_email_dns", "description": "Inspect live MX records, email provider, SPF, and DMARC deliverability flags for a domain." },

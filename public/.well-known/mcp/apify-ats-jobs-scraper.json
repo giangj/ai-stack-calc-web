@@ -1,18 +1,18 @@
 {
-  "name": "apify-ats-jobs-scraper",
-  "displayName": "Greenhouse, Lever & Ashby ATS Job Board Scraper (MCP)",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.giangj/apify-ats-jobs-scraper",
   "version": "1.0.0",
-  "license": "MIT",
+  "title": "Greenhouse, Lever & Ashby ATS Job Board Scraper (MCP)",
+  "description": "Public ATS job board MCP server for Greenhouse, Lever, and Ashby returning normalized open roles, departments, remote status, salary ranges, and B2B hiring signals.",
+  "websiteUrl": "https://apify.com/maroon_jumpstart/apify-ats-jobs-scraper?fpr=x69q1l",
   "repository": "https://github.com/giangj/apify-ats-jobs-scraper",
-  "homepage": "https://apify.com/maroon_jumpstart/apify-ats-jobs-scraper?fpr=x69q1l",
-  "transport": {
-    "type": "streamable-http",
-    "path": "/mcp"
-  },
-  "auth": {
-    "type": "bearer",
-    "provider": "apify"
-  },
+  "license": "MIT",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=maroon_jumpstart/apify-ats-jobs-scraper"
+    }
+  ],
   "tools": [
     { "name": "scrape_ats_board", "description": "Fetch normalized open jobs from a public Greenhouse, Lever, or Ashby board." },
     { "name": "search_company_jobs", "description": "Filter open roles by keyword, location, and remote eligibility." },

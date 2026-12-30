@@ -1,18 +1,18 @@
 {
-  "name": "apify-mcp-site-intel",
-  "displayName": "AI Website Intelligence, llms.txt Auditor & B2B Signals (MCP)",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.giangj/apify-mcp-site-intel",
   "version": "1.0.0",
-  "license": "MIT",
+  "title": "AI Website Intelligence, llms.txt Auditor & B2B Signals (MCP)",
+  "description": "Zero-browser HTTP/Cheerio MCP server for llms.txt and robots.txt AI crawler audits, JSON-LD checks, GFM-table RAG Markdown extraction, and B2B tech-stack signals.",
+  "websiteUrl": "https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l",
   "repository": "https://github.com/giangj/apify-mcp-site-intel",
-  "homepage": "https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l",
-  "transport": {
-    "type": "streamable-http",
-    "path": "/mcp"
-  },
-  "auth": {
-    "type": "bearer",
-    "provider": "apify"
-  },
+  "license": "MIT",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=maroon_jumpstart/apify-mcp-site-intel"
+    }
+  ],
   "tools": [
     { "name": "audit_ai_readiness", "description": "Audit domain for llms.txt, robots.txt AI crawler policies, sitemap.xml, JSON-LD, and readiness score (0-100)." },
     { "name": "extract_clean_markdown", "description": "Extract boilerplate-free RAG Markdown with GFM tables, word count, and token estimates." },
