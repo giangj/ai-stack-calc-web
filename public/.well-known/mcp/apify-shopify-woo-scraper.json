@@ -1,0 +1,21 @@
+{
+  "name": "apify-shopify-woo-scraper",
+  "displayName": "Shopify & WooCommerce Product, Pricing & Inventory Scraper (MCP)",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/giangj/apify-shopify-woo-scraper",
+  "homepage": "https://apify.com/maroon_jumpstart/apify-shopify-woo-scraper?fpr=x69q1l",
+  "transport": {
+    "type": "streamable-http",
+    "path": "/mcp"
+  },
+  "auth": {
+    "type": "bearer",
+    "provider": "apify"
+  },
+  "tools": [
+    { "name": "scrape_store_products", "description": "Extract normalized products, prices, compare-at discounts, SKUs, variants, and stock status." },
+    { "name": "get_store_pricing_summary", "description": "Compute catalog price percentiles, discount counts, and stock availability summary." },
+    { "name": "compare_store_catalogs", "description": "Benchmark multiple Shopify or WooCommerce stores side-by-side." }
+  ]
+}

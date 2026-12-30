@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ards-project/ard-spec/main/spec/schemas/ai-catalog.schema.json",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "AI Stack & Apify MCP Suite (maroon_jumpstart)",
+    "identifier": "did:web:giangj.github.io:ai-stack-calc-web",
+    "documentationUrl": "https://giangj.github.io/ai-stack-calc-web/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:giangj.github.io:mcp:apify-mcp-site-intel",
+      "displayName": "AI Site Intel & llms.txt Auditor MCP",
+      "type": "application/mcp-server-card+json",
+      "url": "https://giangj.github.io/ai-stack-calc-web/.well-known/mcp/apify-mcp-site-intel.json",
+      "description": "Zero-browser HTTP/Cheerio MCP server for llms.txt and robots.txt AI crawler audits, JSON-LD checks, GFM-table RAG Markdown extraction, and B2B tech-stack signals.",
+      "representativeQueries": [
+        "audit a website for llms.txt and AI crawler readiness",
+        "extract clean RAG markdown from a public webpage",
+        "detect B2B tech stack signals and compare competitors"
+      ]
+    },
+    {
+      "identifier": "urn:air:giangj.github.io:mcp:apify-b2b-contact-enricher",
+      "displayName": "B2B Contact & MX Enricher MCP",
+      "type": "application/mcp-server-card+json",
+      "url": "https://giangj.github.io/ai-stack-calc-web/.well-known/mcp/apify-b2b-contact-enricher.json",
+      "description": "HTTP-only website contact scraper, role-classified email extractor, phone/social/booking parser, 30+ tech & ad-pixel detector, and live DNS MX/SPF/DMARC deliverability verifier.",
+      "representativeQueries": [
+        "extract business contact emails and phones from a company domain",
+        "verify domain MX SPF and DMARC email deliverability",
+        "enrich B2B domains with tech stack and ad pixel signals"
+      ]
+    },
+    {
+      "identifier": "urn:air:giangj.github.io:mcp:apify-shopify-woo-scraper",
+      "displayName": "Shopify & WooCommerce Product & Pricing MCP",
+      "type": "application/mcp-server-card+json",
+      "url": "https://giangj.github.io/ai-stack-calc-web/.well-known/mcp/apify-shopify-woo-scraper.json",
+      "description": "Fast HTTP MCP server extracting Shopify, WooCommerce, and JSON-LD product catalogs, prices, compare-at discounts, SKUs, variants, stock status, and catalog summaries.",
+      "representativeQueries": [
+        "scrape Shopify or WooCommerce store product prices and stock",
+        "get store catalog pricing and discount summary",
+        "compare product catalogs across competitor stores"
+      ]
+    },
+    {
+      "identifier": "urn:air:giangj.github.io:mcp:apify-ats-jobs-scraper",
+      "displayName": "Greenhouse, Lever & Ashby ATS Jobs MCP",
+      "type": "application/mcp-server-card+json",
+      "url": "https://giangj.github.io/ai-stack-calc-web/.well-known/mcp/apify-ats-jobs-scraper.json",
+      "description": "Public ATS job board MCP server for Greenhouse, Lever, and Ashby returning normalized open roles, departments, remote status, salary ranges, and B2B hiring signals.",
+      "representativeQueries": [
+        "scrape open jobs from a Greenhouse Lever or Ashby board",
+        "search remote engineering roles across company ATS boards",
+        "track B2B company hiring velocity and departments"
+      ]
+    },
+    {
+      "identifier": "urn:air:giangj.github.io:mcp:apify-ssl-broken-link-auditor",
+      "displayName": "SSL/TLS, Redirect & Broken Link Auditor MCP",
+      "type": "application/mcp-server-card+json",
+      "url": "https://giangj.github.io/ai-stack-calc-web/.well-known/mcp/apify-ssl-broken-link-auditor.json",
+      "description": "Fast HTTP/TLS site health auditor MCP server checking bulk URL status codes, multi-hop redirect chains, TTFB, live SSL/TLS certificate expiry, security headers, and 4xx/5xx broken links.",
+      "representativeQueries": [
+        "check live SSL certificate expiry and TLS issuer",
+        "audit webpage links for 404 or 500 broken links",
+        "trace URL redirect chains and HTTP security headers"
+      ]
+    }
+  ]
+}

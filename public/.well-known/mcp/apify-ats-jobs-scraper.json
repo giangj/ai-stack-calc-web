@@ -1,0 +1,21 @@
+{
+  "name": "apify-ats-jobs-scraper",
+  "displayName": "Greenhouse, Lever & Ashby ATS Job Board Scraper (MCP)",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/giangj/apify-ats-jobs-scraper",
+  "homepage": "https://apify.com/maroon_jumpstart/apify-ats-jobs-scraper?fpr=x69q1l",
+  "transport": {
+    "type": "streamable-http",
+    "path": "/mcp"
+  },
+  "auth": {
+    "type": "bearer",
+    "provider": "apify"
+  },
+  "tools": [
+    { "name": "scrape_ats_board", "description": "Fetch normalized open jobs from a public Greenhouse, Lever, or Ashby board." },
+    { "name": "search_company_jobs", "description": "Filter open roles by keyword, location, and remote eligibility." },
+    { "name": "batch_scan_ats_boards", "description": "Aggregate hiring counts and open roles across multiple company ATS boards." }
+  ]
+}
