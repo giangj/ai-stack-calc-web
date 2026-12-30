@@ -1,0 +1,21 @@
+{
+  "name": "apify-b2b-contact-enricher",
+  "displayName": "Website Contact Scraper, Email Extractor & B2B Company Enrichment (MCP)",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/giangj/apify-b2b-contact-enricher",
+  "homepage": "https://apify.com/maroon_jumpstart/apify-b2b-contact-enricher?fpr=x69q1l",
+  "transport": {
+    "type": "streamable-http",
+    "path": "/mcp"
+  },
+  "auth": {
+    "type": "bearer",
+    "provider": "apify"
+  },
+  "tools": [
+    { "name": "enrich_domain_contacts", "description": "Extract role-classified emails, phones, booking links, socials, and 30+ tech/ad-pixel signals from a domain." },
+    { "name": "verify_domain_email_dns", "description": "Inspect live MX records, email provider, SPF, and DMARC deliverability flags for a domain." },
+    { "name": "batch_enrich_domains", "description": "Parallel multi-domain contact, tech-stack, and optional DNS MX enrichment." }
+  ]
+}

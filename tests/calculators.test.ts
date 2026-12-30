@@ -1,4 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import aiCatalog from '../public/.well-known/ai-catalog.json';
+import atsJobsCard from '../public/.well-known/mcp/apify-ats-jobs-scraper.json';
+import b2bContactsCard from '../public/.well-known/mcp/apify-b2b-contact-enricher.json';
+import siteIntelCard from '../public/.well-known/mcp/apify-mcp-site-intel.json';
+import shopifyWooCard from '../public/.well-known/mcp/apify-shopify-woo-scraper.json';
+import sslLinksCard from '../public/.well-known/mcp/apify-ssl-broken-link-auditor.json';
 import { AFFILIATE_PARTNERS } from '../src/config/affiliates.ts';
 import {
     calculateAutomationRoi,
@@ -183,6 +189,34 @@ describe('AFFILIATE_PARTNERS revenue guard', () => {
         }
         for (const placeholder of placeholders) {
             expect(active.some((p) => p.id === placeholder.id)).toBe(false);
+        }
+    });
+});
+
+describe('.well-known/ai-catalog.json manifest', () => {
+    it('publishes valid ARD entries and MCP server cards for all 5 live Actors', () => {
+        const cards = {
+            'apify-mcp-site-intel': siteIntelCard,
+            'apify-b2b-contact-enricher': b2bContactsCard,
+            'apify-shopify-woo-scraper': shopifyWooCard,
+            'apify-ats-jobs-scraper': atsJobsCard,
+            'apify-ssl-broken-link-auditor': sslLinksCard,
+        };
+
+        expect(aiCatalog.specVersion).toBe('1.0');
+        expect(aiCatalog.entries).toHaveLength(5);
+
+        for (const entry of aiCatalog.entries) {
+            expect(entry.type).toBe('application/mcp-server-card+json');
+            expect(entry.representativeQueries.length).toBeGreaterThanOrEqual(2);
+            const slug = entry.identifier.split(':').pop() as keyof typeof cards;
+            const card = cards[slug];
+            expect(card).toBeDefined();
+            expect(entry.url).toBe(`https://giangj.github.io/ai-stack-calc-web/.well-known/mcp/${slug}.json`);
+            expect(card.license).toBe('MIT');
+            expect(card.homepage.startsWith('https://apify.com/maroon_jumpstart/')).toBe(true);
+            expect(card.homepage.includes('fpr=x69q1l')).toBe(true);
+            expect(card.tools.length).toBeGreaterThanOrEqual(3);
         }
     });
 });

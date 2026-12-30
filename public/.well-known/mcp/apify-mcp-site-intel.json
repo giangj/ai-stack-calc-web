@@ -1,0 +1,22 @@
+{
+  "name": "apify-mcp-site-intel",
+  "displayName": "AI Website Intelligence, llms.txt Auditor & B2B Signals (MCP)",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/giangj/apify-mcp-site-intel",
+  "homepage": "https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l",
+  "transport": {
+    "type": "streamable-http",
+    "path": "/mcp"
+  },
+  "auth": {
+    "type": "bearer",
+    "provider": "apify"
+  },
+  "tools": [
+    { "name": "audit_ai_readiness", "description": "Audit domain for llms.txt, robots.txt AI crawler policies, sitemap.xml, JSON-LD, and readiness score (0-100)." },
+    { "name": "extract_clean_markdown", "description": "Extract boilerplate-free RAG Markdown with GFM tables, word count, and token estimates." },
+    { "name": "extract_b2b_signals", "description": "Extract tech-stack fingerprints, pricing/docs/careers links, and public B2B signals." },
+    { "name": "compare_competitors", "description": "Audit and rank 2-10 domains side-by-side on AI readiness and tech-stack overlap." }
+  ]
+}
