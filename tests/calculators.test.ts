@@ -213,9 +213,12 @@ describe('.well-known/ai-catalog.json manifest', () => {
             const card = cards[slug];
             expect(card).toBeDefined();
             expect(entry.url).toBe(`https://giangj.github.io/ai-stack-calc-web/.well-known/mcp/${slug}.json`);
+            expect(card.name).toBe(`io.github.giangj/${slug}`);
             expect(card.license).toBe('MIT');
-            expect(card.homepage.startsWith('https://apify.com/maroon_jumpstart/')).toBe(true);
-            expect(card.homepage.includes('fpr=x69q1l')).toBe(true);
+            expect(card.websiteUrl.startsWith('https://apify.com/maroon_jumpstart/')).toBe(true);
+            expect(card.websiteUrl.includes('fpr=x69q1l')).toBe(true);
+            expect(card.remotes[0].type).toBe('streamable-http');
+            expect(card.remotes[0].url).toBe(`https://mcp.apify.com/?tools=maroon_jumpstart/${slug}`);
             expect(card.tools.length).toBeGreaterThanOrEqual(3);
         }
     });

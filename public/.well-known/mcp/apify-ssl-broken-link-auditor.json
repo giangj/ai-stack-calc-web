@@ -1,18 +1,18 @@
 {
-  "name": "apify-ssl-broken-link-auditor",
-  "displayName": "Bulk URL Status, Redirect Chain, SSL/TLS & Broken Link Checker (MCP)",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.giangj/apify-ssl-broken-link-auditor",
   "version": "1.0.0",
-  "license": "MIT",
+  "title": "Bulk URL Status, Redirect Chain, SSL/TLS & Broken Link Checker (MCP)",
+  "description": "Fast HTTP/TLS site health auditor MCP server checking bulk URL status codes, multi-hop redirect chains, TTFB, live SSL/TLS certificate expiry, security headers, and 4xx/5xx broken links.",
+  "websiteUrl": "https://apify.com/maroon_jumpstart/apify-ssl-broken-link-auditor?fpr=x69q1l",
   "repository": "https://github.com/giangj/apify-ssl-broken-link-auditor",
-  "homepage": "https://apify.com/maroon_jumpstart/apify-ssl-broken-link-auditor?fpr=x69q1l",
-  "transport": {
-    "type": "streamable-http",
-    "path": "/mcp"
-  },
-  "auth": {
-    "type": "bearer",
-    "provider": "apify"
-  },
+  "license": "MIT",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=maroon_jumpstart/apify-ssl-broken-link-auditor"
+    }
+  ],
   "tools": [
     { "name": "check_url_health_ssl", "description": "Inspect HTTP status, redirect chain, TTFB, TLS cert expiry, and security headers." },
     { "name": "audit_broken_links", "description": "Check extracted HTML page links for 4xx/5xx failures with anchorText and canonical flags." },
