@@ -22,6 +22,11 @@
 - [Greenhouse, Lever & Ashby ATS Job Board Scraper (MCP)](https://apify.com/maroon_jumpstart/apify-ats-jobs-scraper?fpr=x69q1l): Normalized open roles, remote flags, departments, salary ranges & hiring signals from $2 / 1,000 jobs.
 - [Bulk URL Status, Redirect Chain, SSL/TLS & Broken Link Checker (MCP)](https://apify.com/maroon_jumpstart/apify-ssl-broken-link-auditor?fpr=x69q1l): Status codes, redirect chains, TTFB, live TLS expiry, security headers & broken link audits from $3 / 1,000 URLs.
 
+## Companion Free Developer Micro-Tools (Hub & Spoke Suite)
+- [llms.txt Generator & robots.txt AI Crawler Auditor](https://giangj.github.io/llms-robots-audit-web/): Audit GPTBot/ClaudeBot/PerplexityBot access, generate llmstxt.org Markdown, and grade HTTP security headers.
+- [Shopify, WooCommerce & ATS Endpoint Inspector](https://giangj.github.io/shopify-ats-endpoint-web/): Build public product/job JSON URLs, normalize payloads, and export clean CSV.
+- [B2B Domain Cleaner & Live MX/SPF/DMARC Inspector](https://giangj.github.io/b2b-domain-dns-web/): Live DNS-over-HTTPS MX/SPF/DMARC checks, corporate domain deduplication, and email pattern generator.
+
 ## Source & Strategy
 - [ai-stack-calc-web GitHub Repository](https://github.com/giangj/ai-stack-calc-web)
 - [revenue-engine-lab Strategy Repository](https://github.com/giangj/revenue-engine-lab)

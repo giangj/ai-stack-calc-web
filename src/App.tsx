@@ -4,6 +4,7 @@ import { AutomationRoiTab } from './components/AutomationRoiTab.tsx';
 import { LlmCostTab } from './components/LlmCostTab.tsx';
 import { ScrapingCostTab } from './components/ScrapingCostTab.tsx';
 import { UnitEconomicsTab } from './components/UnitEconomicsTab.tsx';
+import { COMPANION_MICRO_TOOLS } from './config/affiliates.ts';
 import { PRICING_UPDATED_AT, SCENARIO_PRESETS } from './data/pricing.ts';
 import {
     calculateAutomationRoi,
@@ -321,6 +322,30 @@ export function App() {
                         />
                     </>
                 )}
+
+                <section className="card affiliate-section" aria-label="Companion free developer micro-tools">
+                    <div className="section-head">
+                        <h3>Free Developer Micro-Tools Suite</h3>
+                        <span className="pill subtle">Hub &amp; Spoke</span>
+                    </div>
+                    <div className="affiliate-grid">
+                        {COMPANION_MICRO_TOOLS.map((tool) => (
+                            <a
+                                key={tool.id}
+                                className="affiliate-card"
+                                href={tool.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <div className="affiliate-top">
+                                    <strong>{tool.name}</strong>
+                                </div>
+                                <p>{tool.description}</p>
+                                <span className="affiliate-cta">Open free tool &rarr;</span>
+                            </a>
+                        ))}
+                    </div>
+                </section>
 
                 <section className="card faq-card">
                     <h2>Frequently asked questions</h2>

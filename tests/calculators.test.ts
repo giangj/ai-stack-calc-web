@@ -5,7 +5,7 @@ import b2bContactsCard from '../public/.well-known/mcp/apify-b2b-contact-enriche
 import siteIntelCard from '../public/.well-known/mcp/apify-mcp-site-intel.json';
 import shopifyWooCard from '../public/.well-known/mcp/apify-shopify-woo-scraper.json';
 import sslLinksCard from '../public/.well-known/mcp/apify-ssl-broken-link-auditor.json';
-import { AFFILIATE_PARTNERS } from '../src/config/affiliates.ts';
+import { AFFILIATE_PARTNERS, COMPANION_MICRO_TOOLS } from '../src/config/affiliates.ts';
 import {
     calculateAutomationRoi,
     calculateLlmCosts,
@@ -189,6 +189,13 @@ describe('AFFILIATE_PARTNERS revenue guard', () => {
         }
         for (const placeholder of placeholders) {
             expect(active.some((p) => p.id === placeholder.id)).toBe(false);
+        }
+    });
+
+    it('links all 3 standalone Hub & Spoke companion micro-tools', () => {
+        expect(COMPANION_MICRO_TOOLS.length).toBe(3);
+        for (const tool of COMPANION_MICRO_TOOLS) {
+            expect(tool.url.startsWith('https://giangj.github.io/')).toBe(true);
         }
     });
 });

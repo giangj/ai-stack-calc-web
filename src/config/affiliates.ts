@@ -123,3 +123,31 @@ export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
 
 export const AFFILIATE_DISCLOSURE =
     'Disclosure: Some links on this page may be affiliate links. If you subscribe through them, we may earn a commission at no extra cost to you. Estimates are provided for planning only — always verify pricing on each vendor website.';
+
+export interface CompanionMicroTool {
+    id: string;
+    name: string;
+    description: string;
+    url: string;
+}
+
+export const COMPANION_MICRO_TOOLS: CompanionMicroTool[] = [
+    {
+        id: 'llms-robots-audit-web',
+        name: 'llms.txt & robots.txt AI Auditor',
+        description: 'Audit GPTBot, ClaudeBot & PerplexityBot rules, generate llms.txt Markdown, and grade HTTP security headers.',
+        url: 'https://giangj.github.io/llms-robots-audit-web/',
+    },
+    {
+        id: 'shopify-ats-endpoint-web',
+        name: 'Shopify, Woo & ATS Endpoint Inspector',
+        description: 'Build public product/job JSON URLs (Shopify, Woo, Greenhouse, Lever, Ashby), preview rows, and export CSV.',
+        url: 'https://giangj.github.io/shopify-ats-endpoint-web/',
+    },
+    {
+        id: 'b2b-domain-dns-web',
+        name: 'B2B Domain & MX/SPF/DMARC Inspector',
+        description: 'Check live MX/SPF/DMARC records via DoH, clean domain lists, generate B2B email patterns, and compare costs.',
+        url: 'https://giangj.github.io/b2b-domain-dns-web/',
+    },
+];
