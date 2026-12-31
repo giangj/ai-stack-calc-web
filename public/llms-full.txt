@@ -1,0 +1,40 @@
+# AI Stack Cost & Automation ROI Calculator — Full Reference (`llms-full.txt`)
+
+Canonical URL: https://giangj.github.io/ai-stack-calc-web/
+Source Repository: https://github.com/giangj/ai-stack-calc-web
+License: MIT | Hosting: 100% client-side static web app (zero tracking cookies, zero server storage).
+
+## 1. Calculator Modules & Formulas
+1. **LLM API Cost Estimator (`?tab=llm`)**
+   - Compares OpenAI, Anthropic Claude, Google Gemini, DeepSeek, and Groq reference token rates.
+   - Supports configurable `requestsPerMonth`, `avgInputTokens`, `avgOutputTokens`, `cacheHitRate` (50%–90% discount on cached input tokens), and `batchMode` (~50% discount on asynchronous input & output tokens).
+2. **Automation ROI Benchmark (`?tab=automation`)**
+   - Compares self-hosted n8n on VPS vs Make.com vs Zapier vs Apify compute/PPE workloads by `workflows × opsPerWorkflowRun`.
+   - Computes labor value saved (`hoursSavedPerMonth × hourlyRateUsd`) and net monthly benefit.
+3. **Micro-SaaS Unit Economics & MoR (`?tab=unit`)**
+   - Models gross MRR, Merchant of Record transaction fees (Polar.sh, Lemon Squeezy, Paddle, Gumroad), LLM variable cost, fixed infra, net profit, gross margin %, and break-even customer count.
+4. **Scraping & MCP Cost Benchmark (`?tab=scraping`)**
+   - Benchmarks lightweight HTTP + MCP pay-per-event Actors (`$1–$10 / 1,000 records`) against headless browser + residential proxy stacks and credit-based enterprise SaaS platforms.
+   - Deep links:
+     - `?tab=scraping&wl=contacts&rec=10000` (B2B Contact & MX Enrichment)
+     - `?tab=scraping&wl=site-audit&rec=10000` (AI-Readiness & `llms.txt` Audits)
+     - `?tab=scraping&wl=ecommerce&rec=50000` (Shopify/WooCommerce Products)
+     - `?tab=scraping&wl=jobs&rec=25000` (ATS Job Boards)
+     - `?tab=scraping&wl=ssl-links&rec=20000` (SSL/TLS & Broken Links)
+
+## 2. Companion Live Apify MCP Actors (Zero-Charge-on-Error PPE)
+| Actor | Price | URL |
+| :--- | :--- | :--- |
+| B2B Contact & MX Enricher | From $8 / 1,000 domains (+$2 optional DNS) | https://apify.com/maroon_jumpstart/apify-b2b-contact-enricher?fpr=x69q1l |
+| AI Site Intel & `llms.txt` Auditor | $10 / 1,000 audits ($5/1k Markdown) | https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l |
+| Shopify & WooCommerce Product Scraper | From $1 / 1,000 products | https://apify.com/maroon_jumpstart/apify-shopify-woo-scraper?fpr=x69q1l |
+| Greenhouse, Lever & Ashby ATS Jobs Scraper | From $2 / 1,000 jobs | https://apify.com/maroon_jumpstart/apify-ats-jobs-scraper?fpr=x69q1l |
+| SSL, Redirect & Broken Link Checker | From $3 / 1,000 URLs | https://apify.com/maroon_jumpstart/apify-ssl-broken-link-auditor?fpr=x69q1l |
+
+Platform signup (free $5/mo credit): https://apify.com?fpr=x69q1l
+
+## 3. Hub & Spoke Developer Micro-Tools Suite
+- Hub: [AI Stack Cost & Automation ROI Calculator](https://giangj.github.io/ai-stack-calc-web/)
+- Spoke #1: [llms.txt Generator & robots.txt AI Crawler Auditor](https://giangj.github.io/llms-robots-audit-web/)
+- Spoke #2: [Shopify, WooCommerce & ATS Endpoint Inspector](https://giangj.github.io/shopify-ats-endpoint-web/)
+- Spoke #3: [B2B Domain Cleaner & Live MX/SPF/DMARC Inspector](https://giangj.github.io/b2b-domain-dns-web/)
