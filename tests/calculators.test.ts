@@ -222,10 +222,18 @@ describe('.well-known/ai-catalog.json manifest', () => {
             expect(entry.url).toBe(`https://giangj.github.io/ai-stack-calc-web/.well-known/mcp/${slug}.json`);
             expect(card.name).toBe(`io.github.giangj/${slug}`);
             expect(card.license).toBe('MIT');
-            expect(card.websiteUrl.startsWith('https://apify.com/maroon_jumpstart/')).toBe(true);
-            expect(card.websiteUrl.includes('fpr=x69q1l')).toBe(true);
+            expect(card.websiteUrl.startsWith('https://giangj.github.io/ai-stack-calc-web/?tab=scraping&wl=')).toBe(true);
+            expect(card.repository).toEqual({
+                url: `https://github.com/giangj/${slug}`,
+                source: 'github',
+            });
             expect(card.remotes[0].type).toBe('streamable-http');
             expect(card.remotes[0].url).toBe(`https://mcp.apify.com/?tools=maroon_jumpstart/${slug}`);
+            expect(card._meta['com.pulsemcp/remotes'][0]).toEqual({
+                url: `https://mcp.apify.com/?tools=maroon_jumpstart/${slug}`,
+                authentication: 'api_key',
+                cost: 'free_tier',
+            });
             expect(card.tools.length).toBeGreaterThanOrEqual(3);
         }
     });
