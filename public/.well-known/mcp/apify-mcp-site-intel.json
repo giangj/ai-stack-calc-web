@@ -4,8 +4,11 @@
   "version": "1.0.0",
   "title": "AI Website Intelligence, llms.txt Auditor & B2B Signals (MCP)",
   "description": "Zero-browser HTTP/Cheerio MCP server for llms.txt and robots.txt AI crawler audits, JSON-LD checks, GFM-table RAG Markdown extraction, and B2B tech-stack signals.",
-  "websiteUrl": "https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l",
-  "repository": "https://github.com/giangj/apify-mcp-site-intel",
+  "websiteUrl": "https://giangj.github.io/ai-stack-calc-web/?tab=scraping&wl=site-audit&rec=10000",
+  "repository": {
+    "url": "https://github.com/giangj/apify-mcp-site-intel",
+    "source": "github"
+  },
   "license": "MIT",
   "remotes": [
     {
@@ -13,6 +16,15 @@
       "url": "https://mcp.apify.com/?tools=maroon_jumpstart/apify-mcp-site-intel"
     }
   ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.apify.com/?tools=maroon_jumpstart/apify-mcp-site-intel",
+        "authentication": "api_key",
+        "cost": "free_tier"
+      }
+    ]
+  },
   "tools": [
     { "name": "audit_ai_readiness", "description": "Audit domain for llms.txt, robots.txt AI crawler policies, sitemap.xml, JSON-LD, and readiness score (0-100)." },
     { "name": "extract_clean_markdown", "description": "Extract boilerplate-free RAG Markdown with GFM tables, word count, and token estimates." },
